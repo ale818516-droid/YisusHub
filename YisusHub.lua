@@ -1,3 +1,4 @@
+
 local game = game
 local coreGui = game:GetService("CoreGui")
 
@@ -38,7 +39,6 @@ textLabel2.Font = Enum.Font.Gotham
 textLabel2.TextWrapped = true
 textLabel2.Parent = frame
 
-
 local textButton = Instance.new("TextButton")
 textButton.Size = UDim2.new(1, -30, 0, 36)
 textButton.Position = UDim2.new(0, 15, 0, 130)
@@ -55,12 +55,17 @@ uiCorner2.CornerRadius = UDim.new(0, 7)
 uiCorner2.Parent = textButton
 
 textButton.MouseButton1Click:Connect(function()
-  if setclipboard then
-    setclipboard("https://discord.gg/qjQp8QE5"
-    textButton.Text = "Copiado"
-    task.wait(1.5)
-    textButton.Text = "Copiar Discord"
-  end
+    if setclipboard then
+        local success = pcall(function()
+            setclipboard("https://discord.gg/qjQp8QE5")
+        end)
+
+        if success then
+            textButton.Text = "Copiado"
+            task.wait(1.5)
+            textButton.Text = "Copiar Discord"
+        end
+    end
 end)
 
 local textButton2 = Instance.new("TextButton")
@@ -72,4 +77,7 @@ textButton2.TextColor3 = Color3.fromRGB(150, 150, 155)
 textButton2.TextSize = 13
 textButton2.Font = Enum.Font.Gotham
 textButton2.Parent = frame
-textButton2.MouseButton1Click:Connect(function() aviso:Destroy() end)
+
+textButton2.MouseButton1Click:Connect(function()
+    aviso:Destroy()
+end)
